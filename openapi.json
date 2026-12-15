@@ -7,8 +7,8 @@
   },
   "servers": [
     {
-      "url": "https://your-project.vercel.app",
-      "description": "Replace with your Vercel deployment URL"
+      "url": "https://healthcare-api-chaining.vercel.app",
+      "description": "Production demo deployment"
     }
   ],
   "paths": {

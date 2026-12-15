@@ -2,7 +2,7 @@
 
 This Vercel project provides four dependent mock APIs for demonstrating API chaining in Automation Anywhere Connector Builder. All records are synthetic.
 
-An importable API definition is included in [`openapi.json`](./openapi.json). After deployment, replace its placeholder server URL with your Vercel domain before importing it into Connector Builder.
+An importable API definition is included in [`openapi.json`](./openapi.json) and is preconfigured for the production demo deployment.
 
 ## Deploy
 
@@ -18,10 +18,10 @@ Authentication is optional. To require an API key, create a Vercel environment v
 
 ## Connector Builder configuration
 
-Use the deployed Vercel domain as the connector Base URL, for example:
+Use this production deployment as the connector Base URL:
 
 ```text
-https://your-project.vercel.app
+https://healthcare-api-chaining.vercel.app
 ```
 
 ### Step 1 — Patient lookup
