@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/patients/lookup",
+      "destination": "/api/patients/lookup"
+    },
+    {
+      "source": "/appointments/next",
+      "destination": "/api/appointments/next"
+    },
+    {
+      "source": "/coverage/eligibility",
+      "destination": "/api/coverage/eligibility"
+    },
+    {
+      "source": "/appointments/readiness",
+      "destination": "/api/appointments/readiness"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "patient-appointment-readiness-mock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Four chained mock APIs for the PD-79941 Patient Appointment Readiness demo",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none"
+  }
+}

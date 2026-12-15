@@ -1,0 +1,203 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Patient Appointment Readiness Demo API",
+    "version": "1.0.0",
+    "description": "Four dependent synthetic healthcare endpoints for demonstrating API chaining."
+  },
+  "servers": [
+    {
+      "url": "https://your-project.vercel.app",
+      "description": "Replace with your Vercel deployment URL"
+    }
+  ],
+  "paths": {
+    "/patients/lookup": {
+      "get": {
+        "operationId": "lookupPatient",
+        "summary": "Look up a synthetic patient",
+        "parameters": [
+          {
+            "name": "patientReference",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "example": "PT-10482" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Patient found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Patient" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/appointments/next": {
+      "get": {
+        "operationId": "getNextAppointment",
+        "summary": "Retrieve the patient's next appointment",
+        "parameters": [
+          {
+            "name": "patientId",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "example": "PAT-7319" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Upcoming appointment",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Appointment" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/coverage/eligibility": {
+      "post": {
+        "operationId": "verifyCoverageEligibility",
+        "summary": "Verify coverage for the scheduled service",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/EligibilityRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Coverage verification result",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/EligibilityResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/appointments/readiness": {
+      "post": {
+        "operationId": "evaluateAppointmentReadiness",
+        "summary": "Evaluate administrative pre-visit readiness",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ReadinessRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Appointment readiness result",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ReadinessResponse" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "DemoApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Optional. Required only when DEMO_API_KEY is configured in Vercel."
+      }
+    },
+    "schemas": {
+      "Patient": {
+        "type": "object",
+        "required": ["patientId", "preferredName", "fullName", "payerMemberId"],
+        "properties": {
+          "patientId": { "type": "string", "example": "PAT-7319" },
+          "preferredName": { "type": "string", "example": "Marcus" },
+          "fullName": { "type": "string", "example": "Marcus Hernandez" },
+          "payerMemberId": { "type": "string", "example": "MEM-88421" }
+        }
+      },
+      "Appointment": {
+        "type": "object",
+        "required": ["appointmentId", "patientId", "scheduledAt", "serviceCode", "provider"],
+        "properties": {
+          "appointmentId": { "type": "string", "example": "APT-6240" },
+          "patientId": { "type": "string", "example": "PAT-7319" },
+          "scheduledAt": { "type": "string", "format": "date-time" },
+          "serviceCode": { "type": "string", "example": "CARD-CONSULT" },
+          "appointmentType": { "type": "string", "example": "Cardiology consultation" },
+          "provider": { "type": "string", "example": "Dr. Sara Tancredi" },
+          "facility": { "type": "string", "example": "Central Heart Clinic" },
+          "timeZone": { "type": "string", "example": "Asia/Kolkata" },
+          "status": { "type": "string", "example": "confirmed" }
+        }
+      },
+      "EligibilityRequest": {
+        "type": "object",
+        "required": ["memberId", "dateOfService", "serviceCode"],
+        "properties": {
+          "memberId": { "type": "string", "example": "MEM-88421" },
+          "dateOfService": { "type": "string", "format": "date-time" },
+          "serviceCode": { "type": "string", "example": "CARD-CONSULT" }
+        }
+      },
+      "EligibilityResponse": {
+        "type": "object",
+        "required": ["coverageActive", "serviceCovered", "referralRequired"],
+        "properties": {
+          "verificationId": { "type": "string", "example": "ELG-39017" },
+          "memberId": { "type": "string", "example": "MEM-88421" },
+          "dateOfService": { "type": "string", "format": "date-time" },
+          "serviceCode": { "type": "string", "example": "CARD-CONSULT" },
+          "coverageActive": { "type": "boolean", "example": true },
+          "serviceCovered": { "type": "boolean", "example": true },
+          "copay": { "type": "number", "example": 500 },
+          "currency": { "type": "string", "example": "INR" },
+          "referralRequired": { "type": "boolean", "example": true }
+        }
+      },
+      "ReadinessRequest": {
+        "type": "object",
+        "required": ["appointmentId", "coverageActive", "serviceCovered", "referralRequired"],
+        "properties": {
+          "appointmentId": { "type": "string", "example": "APT-6240" },
+          "coverageActive": { "type": "boolean", "example": true },
+          "serviceCovered": { "type": "boolean", "example": true },
+          "referralRequired": { "type": "boolean", "example": true }
+        }
+      },
+      "ReadinessResponse": {
+        "type": "object",
+        "required": ["appointmentId", "ready", "missingItems"],
+        "properties": {
+          "appointmentId": { "type": "string", "example": "APT-6240" },
+          "ready": { "type": "boolean", "example": false },
+          "missingItems": {
+            "type": "array",
+            "items": { "type": "string" },
+            "example": ["Cardiology referral", "Patient consent form"]
+          },
+          "completedItems": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "fastingRequired": { "type": "boolean", "example": false },
+          "arrivalMinutesEarly": { "type": "integer", "example": 20 },
+          "instructions": { "type": "string" }
+        }
+      }
+    }
+  }
+}
